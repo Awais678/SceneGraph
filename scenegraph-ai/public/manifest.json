@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "SceneGraph AI",
+  "version": "1.0.0",
+  "description": "On-device RF-DETR object detection + scene graphs, explained by Gemini Nano with cloud fallback (Firebase AI Logic hybrid inference).",
+  "action": { "default_title": "Open SceneGraph AI" },
+  "side_panel": { "default_path": "index.html" },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["sidePanel", "activeTab"],
+  "host_permissions": [
+    "https://firebasevertexai.googleapis.com/*",
+    "https://firebase.googleapis.com/*",
+    "https://firebaseinstallations.googleapis.com/*",
+    "https://content-firebaseappcheck.googleapis.com/*",
+    "https://firebaseappcheck.googleapis.com/*",
+    "https://firebaseremoteconfig.googleapis.com/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}

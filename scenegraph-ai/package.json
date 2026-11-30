@@ -1,0 +1,18 @@
+{
+  "name": "scenegraph-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "npx http-server dist -p 8080 -c-1"
+  },
+  "dependencies": {
+    "firebase": "latest",
+    "onnxruntime-web": "latest"
+  },
+  "devDependencies": {
+    "esbuild": "latest"
+  }
+}

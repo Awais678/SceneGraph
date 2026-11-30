@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SceneGraph AI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="logo">◈</span> SceneGraph&nbsp;AI <small>hybrid · RF-DETR + Gemini</small></div>
+    <div class="chips">
+      <span id="chipDet" class="chip">RF-DETR · loading</span>
+      <span id="chipNano" class="chip">Gemini Nano: …</span>
+      <button id="btnNano" class="mini" hidden>Download</button>
+      <span id="chipFb" class="chip">Firebase AI Logic: …</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="left">
+      <div id="stage" class="stage">
+        <div id="empty" class="empty">
+          <div class="big">Drop, paste or upload an image</div>
+          <div class="muted">Objects and their relationships are detected <b>on your device</b>.</div>
+        </div>
+        <canvas id="frame" hidden></canvas>
+        <canvas id="overlay" hidden></canvas>
+        <div id="loader" class="loader" hidden><div class="bar"><i id="loaderBar"></i></div><span id="loaderText"></span></div>
+      </div>
+      <video id="video" playsinline muted hidden></video>
+
+      <div class="toolbar">
+        <button id="btnUpload" class="btn primary">Upload image</button>
+        <button id="btnCamera" class="btn">Camera</button>
+        <button id="btnSnap" class="btn" disabled>Snapshot</button>
+        <button id="btnLive" class="btn toggle" disabled>Live</button>
+        <button id="btnTab" class="btn" hidden>Capture tab</button>
+        <button id="btnTabOpen" class="btn" hidden>Open in tab</button>
+        <input id="file" type="file" accept="image/*" hidden />
+      </div>
+
+      <div class="controls">
+        <label>Confidence <input id="thr" type="range" min="0.2" max="0.9" step="0.05" value="0.45" /> <b id="thrVal">0.45</b></label>
+        <label><input id="showBoxes" type="checkbox" checked /> Boxes</label>
+        <label><input id="showRels" type="checkbox" checked /> Relationships</label>
+      </div>
+    </section>
+
+    <section class="right">
+      <nav class="tabs">
+        <button data-tab="scene" class="on">Scene</button>
+        <button data-tab="graph">Graph</button>
+        <button data-tab="ask">Ask</button>
+      </nav>
+
+      <div data-pane="scene">
+        <h3>What the on-device engine sees</h3>
+        <ul id="sentences" class="sentences"><li class="muted">Nothing analysed yet.</li></ul>
+        <h3>Triples <small class="muted">(click a row to highlight)</small></h3>
+        <table class="triples"><tbody id="triples"></tbody></table>
+      </div>
+
+      <div data-pane="graph" hidden>
+        <svg id="graphSvg" viewBox="0 0 640 420" role="img" aria-label="Scene graph"></svg>
+        <p class="muted small">Yellow arrows = actions (holding, sitting on…). White = geometric / spatial relations.</p>
+      </div>
+
+      <div data-pane="ask" hidden class="askpane">
+        <div id="chat" class="chat"></div>
+        <div class="suggest">
+          <button data-suggest="What is happening in this scene?">What is happening?</button>
+          <button data-suggest="What is the person holding?">What is held?</button>
+          <button data-suggest="How many people are there?">How many people?</button>
+          <button data-suggest="What is on the table?">What’s on the table?</button>
+        </div>
+        <div class="ask-opts">
+          <label>Route
+            <select id="route">
+              <option value="auto">Auto — on-device first</option>
+              <option value="cloudfirst">Cloud first</option>
+              <option value="device">On-device only</option>
+              <option value="cloud">Cloud only</option>
+            </select>
+          </label>
+          <label title="Sends a downscaled JPEG of the image to the cloud model"><input id="withImg" type="checkbox" /> Include image (cloud)</label>
+          <button id="btnExplain" class="btn">Explain scene ☁</button>
+        </div>
+        <div class="composer">
+          <textarea id="q" rows="2" placeholder="Ask about the objects and how they relate…"></textarea>
+          <button id="send" class="btn primary">Send</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
